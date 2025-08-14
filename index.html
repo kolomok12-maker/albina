@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Прошедшим Днём Рождения, Альбина! 🎉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FF6B9D;
+            --secondary: #C66FBC;
+            --accent: #7C4DFF;
+            --gold: #FFD700;
+            --text-light: #FFFFFF;
+            --bg-dark: #0A0E27;
+            --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(to bottom, #0A0E27, #1a1a3e, #2d1b69);
+            color: var(--text-light);
+        }
+
+        /* Анимированный фон со звездами */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+        /* Плавающие сердечки */
+        .floating-hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float-up 8s infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Главный контейнер */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Hero секция */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 6vw, 4rem);
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 3s ease infinite;
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px rgba(255, 107, 157, 0.5);
+        }
+
+        @keyframes gradient-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+            animation-delay: 0.5s;
+            margin-bottom: 30px;
+        }
+
+        .belated-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold), #FFA500);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            animation: sparkle 2s infinite;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+        }
+
+        @keyframes sparkle {
+            0%, 100% { 
+                transform: scale(1) rotate(-2deg);
+                box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+            }
+            50% { 
+                transform: scale(1.05) rotate(2deg);
+                box-shadow: 0 15px 40px rgba(255, 215, 0, 0.6);
+            }
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+        }
+
+        .age-counter {
+            font-size: 8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--gold), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: pulse 2s infinite;
+            margin: 30px 0;
+            text-shadow: 0 0 50px rgba(255, 215, 0, 0.5);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Секция с поздравлениями */
+        .wishes-section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .wish-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 30px auto;
+            max-width: 800px;
+            transform: translateX(-100%);
+            opacity: 0;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .wish-card.visible {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .wish-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 25px 50px rgba(255, 107, 157, 0.3);
+        }
+
+        .wish-text {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #fff;
+            text-align: center;
+        }
+
+        .emoji-rain {
+            position: absolute;
+            font-size: 30px;
+            animation: emoji-fall 3s linear infinite;
+        }
+
+        @keyframes emoji-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* Секция с подарком */
+        .gift-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 0;
+            transition: all 0.5s ease;
+        }
+
+        .gift-section.compact {
+            min-height: auto;
+            padding: 20px 0;
+        }
+
+        .gift-box {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            cursor: pointer;
+            transition: transform 0.5s;
+        }
+
+        .gift-box:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .gift-box.opened {
+            animation: giftDisappear 1s forwards;
+        }
+
+        @keyframes giftDisappear {
+            to {
+                transform: scale(0) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .box {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .box-lid {
+            position: absolute;
+            width: 110%;
+            height: 30%;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            top: -15%;
+            left: -5%;
+            border-radius: 10px;
+            transform-origin: bottom;
+            transition: transform 0.5s;
+            box-shadow: 0 -10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .gift-box.opened .box-lid {
+            transform: rotateX(-80deg);
+        }
+
+        .ribbon {
+            position: absolute;
+            width: 30px;
+            height: 100%;
+            background: var(--gold);
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .ribbon::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 30px;
+            background: var(--gold);
+            top: 50%;
+            left: -85px;
+            transform: translateY(-50%);
+            width: 200px;
+        }
+
+        .bow {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: var(--gold);
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%) rotate(45deg);
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+        }
+
+        .gift-text {
+            margin-top: 50px;
+            font-size: 1.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        /* Галерея фотографий */
+        .gallery-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 20px;
+        }
+
+        .photo-gallery {
+            display: none;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .photo-gallery.show {
+            display: grid;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .photo-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transform: scale(0);
+            animation: photoAppear 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .photo-card:nth-child(1) { animation-delay: 0.2s; }
+        .photo-card:nth-child(2) { animation-delay: 0.4s; }
+        .photo-card:nth-child(3) { animation-delay: 0.6s; }
+
+        @keyframes photoAppear {
+            to {
+                transform: scale(1) rotate(0deg);
+            }
+            from {
+                transform: scale(0) rotate(180deg);
+            }
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        .photo-card:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 30px 60px rgba(255, 107, 157, 0.4);
+        }
+
+        /* Финальное сообщение */
+        .final-message {
+            display: none;
+            text-align: center;
+            padding: 50px 20px;
+            font-size: 1.5rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .final-message.show {
+            display: block;
+        }
+
+        /* Кнопка прокрутки */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .age-counter {
+                font-size: 5rem;
+            }
+            
+            .wish-card {
+                padding: 20px;
+                margin: 20px;
+            }
+            
+            .photo-gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-container {
+                min-height: auto;
+                padding: 30px 20px;
+            }
+        }
+
+        /* Конфетти */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--primary);
+            animation: confetti-fall 3s linear infinite;
+            z-index: 9999;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Звездный фон -->
+    <div class="stars" id="stars"></div>
+    
+    <!-- Плавающие сердечки -->
+    <div class="floating-hearts" id="hearts"></div>
+
+    <div class="container">
+        <!-- Hero секция -->
+        <section class="hero">
+            <div class="belated-badge">✨ С прошедшим праздником! ✨</div>
+            <h1 class="hero-title">С Прошедшим Днём Рождения, Альбина!</h1>
+            <p class="hero-subtitle">Пусть поздравление запоздало, но пожелания от самого сердца 💝</p>
+            <div class="age-counter">27</div>
+            <p style="font-size: 1.2rem; opacity: 0.8;">Твой новый год жизни уже начался волшебно ✨</p>
+            <div class="scroll-indicator">⬇️</div>
+        </section>
+
+        <!-- Секция с поздравлениями -->
+        <section class="wishes-section">
+            <div class="wish-card">
+                <p class="wish-text">
+                    🌟 Дорогая Альбина! Пусть я и опоздал с поздравлением, но искренние пожелания не имеют срока годности! 
+                    В твои прекрасные 27 лет желаю тебе столько счастья, сколько песчинок на пляжах твоего любимого Сочи, 
+                    столько радости, сколько солнечных лучей касается морской глади! 🌊
+                </p>
+            </div>
+
+            <div class="wish-card">
+                <p class="wish-text">
+                    💝 Знаешь, говорят, что запоздалые поздравления приносят двойную удачу! 
+                    Пусть этот новый год твоей жизни будет наполнен невероятными приключениями, 
+                    искренними улыбками и моментами настоящего счастья. Ты заслуживаешь самого лучшего! 💝
+                </p>
+            </div>
+
+            <div class="wish-card">
+                <p class="wish-text">
+                    🎉 27 лет - это прекрасный возраст, когда опыт встречается с молодостью, 
+                    мудрость с авантюризмом, а мечты с возможностями! Надеюсь, твой день рождения был таким же 
+                    особенным, как и ты сама. Оставайся такой же яркой и неповторимой! 🎉
+                </p>
+            </div>
+        </section>
+
+        <!-- Секция с подарком -->
+        <section class="gift-section" id="giftSection">
+            <h2 style="font-size: 2rem; margin-bottom: 30px;">Лучшие подарки приходят после праздника! 🎁</h2>
+            <div class="gift-box" id="giftBox">
+                <div class="box">
+                    <div class="ribbon"></div>
+                </div>
+                <div class="box-lid"></div>
+                <div class="bow"></div>
+            </div>
+            <p class="gift-text">Нажми на подарок 🎁</p>
+        </section>
+
+        <!-- Контейнер галереи -->
+        <div class="gallery-container" id="galleryContainer" style="display: none;">
+            <h2 style="font-size: 2.5rem; margin-bottom: 40px; text-align: center; background: linear-gradient(45deg, var(--primary), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                Специально для тебя! 💖
+            </h2>
+            
+            <!-- Галерея фотографий -->
+            <div class="photo-gallery" id="photoGallery">
+                <div class="photo-card">
+                    <img src="ChatGPT Image 14 авг. 2025 г., 18_49_37.png" alt="Фото 1">
+                </div>
+                <div class="photo-card">
+                    <img src="ChatGPT Image 14 авг. 2025 г., 19_23_08.png" alt="Фото 2">
+                </div>
+                <div class="photo-card">
+                    <img src="ChatGPT Image 14 авг. 2025 г., 19_37_56.png" alt="Фото 3">
+                </div>
+            </div>
+
+            <!-- Финальное сообщение -->
+            <div class="final-message show">
+                <h2 style="margin-bottom: 20px; font-size: 2.5rem; background: linear-gradient(45deg, var(--primary), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                    Альбина, ты прекрасна! 💖
+                </h2>
+                <p>Пусть каждый день твоего нового года жизни будет особенным!</p>
+                <p style="margin-top: 20px;">Извини за опоздание, но самые искренние чувства не знают времени 💝</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Создание звезд
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Создание сердечек
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            const hearts = ['❤️', '💕', '💖', '💝', '💗'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heartsContainer.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 8000);
+            }, 2000);
+        }
+
+        // Анимация появления карточек при прокрутке
+        function animateOnScroll() {
+            const cards = document.querySelectorAll('.wish-card');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            cards.forEach(card => {
+                observer.observe(card);
+            });
+        }
+
+        // Обработчик клика на подарок
+        document.getElementById('giftBox').addEventListener('click', function() {
+            this.classList.add('opened');
+            
+            // Конфетти эффект
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                    confetti.style.animationDuration = (Math.random() * 2 + 1) + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 3000);
+                }, i * 30);
+            }
+            
+            // Показать галерею и скрыть секцию подарка
+            setTimeout(() => {
+                // Скрываем секцию подарка
+                document.getElementById('giftSection').classList.add('compact');
+                document.querySelector('.gift-section h2').style.display = 'none';
+                document.querySelector('.gift-text').style.display = 'none';
+                
+                // Показываем галерею
+                document.getElementById('galleryContainer').style.display = 'flex';
+                document.getElementById('photoGallery').classList.add('show');
+                
+                // Плавно скроллим к галерее
+                setTimeout(() => {
+                    document.getElementById('galleryContainer').scrollIntoView({ 
+                        behavior: 'smooth',
+                        block: 'center'
+                    });
+                }, 100);
+            }, 1000);
+        });
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            createStars();
+            createHearts();
+            animateOnScroll();
+        });
+
+        // Плавная прокрутка по клику на индикатор
+        document.querySelector('.scroll-indicator').addEventListener('click', function() {
+            document.querySelector('.wishes-section').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
